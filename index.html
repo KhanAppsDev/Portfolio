@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Usman Khan — IT lead and app developer</title>
+<meta name="description" content="Usman Khan builds the internal software that runs an 80-location restaurant, convenience store and car wash operator in Dallas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EDF0EE; --panel:#FFFFFF; --ink:#18222C; --mute:#566370; --line:#C8CFD1; --soft:#DDE2E1;
+  --signal:#E8B320; --signal-ink:#3B2C00; --go:#1E7B6F; --stop:#B5442E;
+  --wide:"wdth" 118; --narrow:"wdth" 82;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Archivo,system-ui,sans-serif;font-size:17px;line-height:1.55;font-variation-settings:"wdth" 100}
+a{color:inherit;text-underline-offset:3px}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+h1,h2,h3{margin:0;line-height:1.08;font-variation-settings:var(--wide);letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:62ch}
+
+/* ---------- hero ---------- */
+.hero{padding:64px 0 72px;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.who{font-size:15px;color:var(--mute);margin-bottom:20px}
+.hero h1{font-size:clamp(52px,8vw,104px);font-weight:800;line-height:.95}
+.hero .lede{font-size:clamp(21px,2.2vw,26px);line-height:1.35;margin:26px 0 22px;font-variation-settings:"wdth" 96;max-width:24ch}
+.hero .facts{color:var(--mute);max-width:46ch}
+.hero .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;border-radius:6px;padding:11px 18px;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{filter:brightness(1.15)}
+
+/* phone frame */
+.phone{justify-self:center;width:340px;max-width:100%;background:var(--ink);border-radius:34px;padding:12px;box-shadow:0 30px 60px -30px rgba(24,34,44,.55)}
+.screen{background:var(--paper);border-radius:24px;height:600px;overflow:hidden;display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 10px;background:var(--panel);border-bottom:1px solid var(--soft)}
+.bar b{font-variation-settings:var(--wide);font-size:17px}
+.bar small{color:var(--mute);font-size:12px}
+.scroll{flex:1;overflow:auto;padding:12px}
+.caption{text-align:center;color:var(--mute);font-size:13px;margin-top:14px}
+
+/* shared demo widgets */
+.tkt{width:100%;text-align:left;background:var(--panel);border:1px solid var(--soft);border-radius:10px;padding:11px 12px;margin-bottom:8px;cursor:pointer;display:block}
+.tkt:hover{border-color:var(--line)}
+.tkt .row{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.tkt strong{font-size:15px}
+.tkt span{font-size:13px;color:var(--mute)}
+.tag{font-size:12px;font-weight:700;border-radius:4px;padding:2px 7px;white-space:nowrap}
+.t-open{background:var(--signal);color:var(--signal-ink)}
+.t-assigned{background:#D7E3F0;color:#1F3A57}
+.t-progress{background:#E9DDF3;color:#4B2B66}
+.t-done{background:#D4EAE6;color:#0F4C44}
+.t-wait{background:var(--soft);color:var(--mute)}
+.t-rej{background:#F4DAD3;color:#7A2A1A}
+.field{display:block;margin-bottom:10px;font-size:13px;color:var(--mute)}
+.field select,.field textarea,.field input{display:block;width:100%;margin-top:4px;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff;font-size:15px;color:var(--ink)}
+.full{width:100%;justify-content:center}
+.back{background:none;border:0;padding:0 0 10px;color:var(--mute);cursor:pointer;font-size:14px}
+.steps{display:flex;gap:4px;margin:12px 0}
+.steps i{flex:1;height:6px;border-radius:3px;background:var(--soft)}
+.steps i.on{background:var(--go)}
+.log{font-size:13px;color:var(--mute);border-left:2px solid var(--soft);padding-left:10px;margin-top:12px}
+.log div{margin-bottom:6px}
+.photo{height:110px;border-radius:8px;background:repeating-linear-gradient(45deg,#d9dfde 0 10px,#e4e8e7 10px 20px);display:grid;place-items:center;color:var(--mute);font-size:13px;margin-bottom:10px}
+.toast{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;padding:9px 14px;border-radius:8px;opacity:0;transition:opacity .25s;pointer-events:none;width:max-content;max-width:90%}
+.toast.show{opacity:1}
+.rel{position:relative}
+
+/* ---------- suite ---------- */
+section{padding:84px 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:40px}
+.sec-head h2{font-size:clamp(34px,4.4vw,54px);font-weight:780}
+.sec-head p{color:var(--mute);margin:0}
+
+.apps{display:grid;grid-template-columns:260px 1fr;gap:36px}
+.rail{display:flex;flex-direction:column;gap:2px;border-left:2px solid var(--line)}
+.rail button{all:unset;cursor:pointer;padding:12px 16px;margin-left:-2px;border-left:2px solid transparent}
+.rail button b{display:block;font-variation-settings:var(--wide);font-size:20px}
+.rail button span{font-size:14px;color:var(--mute)}
+.rail button[aria-selected=true]{border-left-color:var(--ink)}
+.rail button[aria-selected=true] b{color:var(--ink)}
+.rail button:focus-visible{outline:3px solid var(--signal)}
+.rail .since{font-size:13px;color:var(--mute);padding:14px 16px 0}
+
+.stage{display:grid;grid-template-columns:.85fr 1.15fr;gap:32px;align-items:start}
+.stage h3{font-size:34px;font-weight:780;margin-bottom:14px}
+.stage .what{font-size:16px}
+.stage ul{padding-left:18px;margin:0 0 18px;font-size:15px;color:var(--ink)}
+.stage li{margin-bottom:6px}
+.stage .try{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+.window{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:440px;box-shadow:0 20px 40px -28px rgba(24,34,44,.45)}
+.window .chrome{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--soft);background:#F7F8F7}
+.window .chrome i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.window .chrome b{margin-left:10px;font-size:13px;font-weight:600;color:var(--mute)}
+.window .body{padding:18px}
+
+/* PayMi */
+.inv{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:15px;margin-bottom:14px}
+.inv dt{color:var(--mute)} .inv dd{margin:0;text-align:right;font-weight:600}
+.amount{font-size:40px;font-weight:800;font-variation-settings:var(--wide);margin:4px 0 2px}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.chain{list-style:none;padding:0;margin:16px 0}
+.chain li{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--soft);border-radius:8px;margin-bottom:6px;font-size:15px}
+.chain li.added{border-color:var(--signal);background:#FFF8E1}
+.chain li small{color:var(--mute);display:block;font-size:12px}
+.actions{display:flex;gap:8px}
+
+/* FindMi */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.search{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin-bottom:10px}
+.dir{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.list{max-height:320px;overflow:auto;border:1px solid var(--soft);border-radius:8px}
+.list button{all:unset;display:block;width:100%;box-sizing:border-box;padding:9px 12px;border-bottom:1px solid var(--soft);cursor:pointer;font-size:14px}
+.list button:focus-visible{outline:3px solid var(--signal);outline-offset:-3px}
+.list button[aria-current=true]{background:#F3F5F4;font-weight:600}
+.list button span{display:block;color:var(--mute);font-size:12px;font-weight:400}
+.card{border:1px solid var(--soft);border-radius:8px;padding:14px;font-size:14px}
+.card h4{margin:0 0 4px;font-size:19px;font-variation-settings:var(--wide)}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:12px 0}
+.card dt{color:var(--mute)} .card dd{margin:0}
+
+/* Team Hub */
+.roles{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{border:1px solid var(--soft);border-radius:10px;padding:14px 12px;font-size:14px;min-height:86px}
+.tile b{display:block;font-size:16px;font-variation-settings:var(--wide);margin-bottom:2px}
+.tile span{color:var(--mute);font-size:13px}
+.tile.new{animation:pop .3s ease}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+
+/* ---------- index ---------- */
+.index{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 32px}
+.index h3{font-size:19px;font-weight:720;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:10px}
+.index ul{list-style:none;padding:0;margin:0;font-size:15px}
+.index li{padding:6px 0;border-bottom:1px solid var(--soft)}
+.index li span{display:block;color:var(--mute);font-size:13px}
+
+/* ---------- approach ---------- */
+.approach{display:grid;grid-template-columns:repeat(2,1fr);gap:32px 56px}
+.approach h3{font-size:22px;font-weight:720;margin-bottom:8px}
+.approach p{color:var(--ink);font-size:16px}
+.stack{margin-top:40px;font-size:15px;color:var(--mute)}
+.stack b{color:var(--ink);font-weight:600}
+
+footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.dark{background:var(--ink);color:#E9EEEC}
+.dark .sec-head p,.dark .approach p{color:#B8C3C6}
+.dark .stack{color:#B8C3C6} .dark .stack b{color:#fff}
+
+@media (max-width:960px){
+  .hero .wrap,.sec-head,.apps,.stage{grid-template-columns:1fr}
+  .rail{flex-direction:row;overflow-x:auto;border-left:0;border-bottom:2px solid var(--line)}
+  .rail button{margin:0 0 -2px;border-left:0;border-bottom:2px solid transparent;white-space:nowrap}
+  .rail button[aria-selected=true]{border-bottom-color:var(--ink)}
+  .rail .since{display:none}
+  .index{grid-template-columns:1fr 1fr}
+}
+@media (max-width:620px){
+  .wrap{padding:0 18px}
+  .dir,.approach,.index{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr 1fr}
+  section{padding:60px 0}
+  .screen{height:540px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="who">IT lead at Dossani Paradise · Dallas, Texas</div>
+      <h1>Usman<br>Khan</h1>
+      <p class="lede">I build the software that keeps 80 stores running.</p>
+      <p class="facts">Restaurants, convenience stores and car washes don't need enterprise software. They need tools that fit how their people actually work. Since February 2026 I've designed and shipped more than 40 internal apps for our managers, technicians, accounting and HR teams, with over 700 releases driven by their feedback.</p>
+      <div class="links">
+        <a class="btn" href="#apps">Try the apps</a>
+        <a class="btn ghost" href="mailto:Khan9cyber@gmail.com">Email me</a>
+        <a class="btn ghost" href="https://github.com/KhanAppsDev">GitHub</a>
+      </div>
+    </div>
+    <div>
+      <div class="phone" aria-label="Interactive FixMi demo">
+        <div class="screen rel" id="fx"></div>
+      </div>
+      <p class="caption">FixMi, live. Report a repair, then follow it to done.</p>
+    </div>
+  </div>
+</header>
+
+<section id="apps">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>The four apps everything runs on</h2>
+      <p>Each demo below is a working recreation with invented stores, people and figures. The real apps hold company data, so they stay private.</p>
+    </div>
+    <div class="apps">
+      <div class="rail" role="tablist" aria-label="Apps">
+        <button role="tab" aria-selected="true" data-app="fixmi"><b>FixMi</b><span>Maintenance</span></button>
+        <button role="tab" aria-selected="false" data-app="paymi"><b>PayMi</b><span>Invoice approvals</span></button>
+        <button role="tab" aria-selected="false" data-app="findmi"><b>FindMi</b><span>Store directory</span></button>
+        <button role="tab" aria-selected="false" data-app="hub"><b>Team Hub</b><span>Home screen</span></button>
+        <div class="since">Shipped Feb, Apr, Jul and Aug 2026, in the order needed.</div>
+      </div>
+      <div class="stage" id="stage" role="tabpanel"></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Beyond the big four</h2>
+      <p>Smaller tools built for one team's specific job, grouped by who uses them.</p>
+    </div>
+    <div class="index">
+      <div><h3>Accounting</h3><ul>
+        <li>MatchMi<span>Checks bank ACH payments against invoices</span></li>
+        <li>StateMi<span>Turns statements into shareable charts</span></li>
+        <li>Fuel invoice parser<span>Reads fuel supplier invoices into rows</span></li>
+        <li>LeaseMi<span>Every lease, its rent and its expiration date</span></li>
+      </ul></div>
+      <div><h3>Facilities</h3><ul>
+        <li>Filter trackers<span>AC and fuel pump filter schedules</span></li>
+        <li>Camera job board<span>Security camera installs and service</span></li>
+        <li>Vendor job boards<span>Shared queues for outside contractors</span></li>
+        <li>Headset exchange<span>Drive-thru headset swaps and repairs</span></li>
+        <li>HelpMi<span>Who to call for every kind of repair</span></li>
+      </ul></div>
+      <div><h3>Field operations</h3><ul>
+        <li>Roadtrip<span>Plans district manager store-visit routes</span></li>
+        <li>Store visit checklist<span>Standard walk-through, scored</span></li>
+        <li>DeliMi<span>Convenience store deli menu and pricing</span></li>
+        <li>Acquisition tracker<span>Equipment and facility inspections for new stores</span></li>
+        <li>MapMaker<span>Draws custom maps of stores and areas</span></li>
+      </ul></div>
+      <div><h3>People</h3><ul>
+        <li>HR portal<span>Forms and policies in one place</span></li>
+        <li>Interview scheduler<span>Books candidates into open slots</span></li>
+        <li>TrainMi<span>Tracks certifications and expiry dates</span></li>
+        <li>SignMi<span>Matching email signatures for everyone</span></li>
+        <li>ClotheMi<span>Uniform sizes and orders</span></li>
+        <li>HR forms<span>Counseling, incident and separation records</span></li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>How I work</h2>
+      <p>One IT lead, no dev team, and a company that can't stop for software.</p>
+    </div>
+    <div class="approach">
+      <div><h3>Start on the floor</h3><p>Before building anything I watch the job being done: a manager texting a photo of a broken cooler, an accountant chasing an approval by email. The app is shaped around that moment, not around a feature list.</p></div>
+      <div><h3>Ship small, every day</h3><p>FixMi has had over 400 releases since February. Small, frequent changes mean people see their feedback show up quickly, and that keeps them using the tool.</p></div>
+      <div><h3>Keep a person in charge</h3><p>Automation drafts, routes and reminds. A person approves the payment, closes the ticket and makes the call.</p></div>
+      <div><h3>Build with AI, own the result</h3><p>AI coding tools are how one person can build and run 40 apps. I write the specs, review every change, test it with the people who'll use it and support it after launch.</p></div>
+    </div>
+    <p class="stack"><b>Built with</b> HTML, CSS and JavaScript, React, Firebase, Vercel serverless functions, GitHub Pages and transactional email. No per-seat software licenses.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Usman Khan · Dallas, Texas</span>
+    <span><a href="mailto:Khan9cyber@gmail.com">Khan9cyber@gmail.com</a> · <a href="https://github.com/KhanAppsDev">github.com/KhanAppsDev</a></span>
+  </div>
+</footer>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ================= FixMi (used in hero and in the app stage) ================= */
+const STATUSES=[["open","Open"],["assigned","Assigned"],["progress","In progress"],["done","Done"]];
+const TECHS=["Marco (in-house)","Dana (in-house)","Coolside Refrigeration","BrightLine Electric"];
+function fixmiData(){return[
+  {id:"4182",store:"Store 112 · Elm St",cat:"Refrigeration",title:"Walk-in cooler at 46°F",st:1,tech:"Coolside Refrigeration",log:["Reported by store manager","Assigned to Coolside Refrigeration"]},
+  {id:"4179",store:"Store 207 · Wash",cat:"Car wash",title:"Bay 2 brush not spinning",st:2,tech:"Marco (in-house)",log:["Reported by store manager","Assigned to Marco (in-house)","Marco: on site, motor replaced"]},
+  {id:"4171",store:"Store 045 · Mart",cat:"Electrical",title:"Canopy lights out, pumps 3–6",st:3,tech:"BrightLine Electric",log:["Reported by store manager","Assigned to BrightLine Electric","Marked done with photo"]}
+]}
+function mountFixmi(root,opts={}){
+  let tickets=fixmiData(), view="list", cur=null, next=4183;
+  root.innerHTML=`<div class="bar"><div><b>FixMi</b><br><small>${opts.who||"Store 112 · Manager"}</small></div><button class="btn" style="padding:7px 12px;font-size:14px" data-new>New ticket</button></div><div class="scroll"></div><div class="toast" role="status"></div>`;
+  const sc=$(".scroll",root), toast=$(".toast",root);
+  const say=m=>{toast.textContent=m;toast.classList.add("show");clearTimeout(say.t);say.t=setTimeout(()=>toast.classList.remove("show"),2600)};
+  const tag=st=>`<span class="tag t-${STATUSES[st][0]}">${STATUSES[st][1]}</span>`;
+  function render(){
+    if(view==="list"){
+      const open=tickets.filter(t=>t.st<3).length;
+      sc.innerHTML=`<p style="font-size:13px;color:var(--mute);margin:2px 2px 10px">${open} open · tap a ticket</p>`+tickets.map(t=>`
+        <button class="tkt" data-id="${t.id}"><div class="row"><strong>${esc(t.title)}</strong>${tag(t.st)}</div><span>#${t.id} · ${esc(t.store)} · ${esc(t.cat)}</span></button>`).join("");
+    }else if(view==="new"){
+      sc.innerHTML=`<button class="back" data-back>‹ All tickets</button>
+        <label class="field">What kind of repair?<select id="nf-cat"><option>Equipment</option><option>Refrigeration</option><option>Plumbing</option><option>Electrical</option><option>Car wash</option></select></label>
+        <label class="field">What's wrong?<textarea id="nf-title" rows="2">Fryer 2 won't heat up</textarea></label>
+        <div class="photo">Photo attached</div>
+        <button class="btn full" data-submit>Submit ticket</button>`;
+    }else{
+      const t=tickets.find(x=>x.id===cur);
+      const nextBtn=t.st===0?`<label class="field">Send to<select id="tech">${TECHS.map(x=>`<option>${x}</option>`).join("")}</select></label><button class="btn full" data-adv>Assign</button>`
+        :t.st===1?`<button class="btn full" data-adv>Start work</button>`
+        :t.st===2?`<div class="photo">Completion photo</div><button class="btn full" data-adv>Mark done</button>`
+        :`<p style="font-size:14px;color:var(--go);font-weight:600">Closed. The store and district manager were emailed.</p>`;
+      sc.innerHTML=`<button class="back" data-back>‹ All tickets</button>
+        <div class="row" style="display:flex;justify-content:space-between;gap:8px"><strong style="font-size:17px">${esc(t.title)}</strong>${tag(t.st)}</div>
+        <div style="font-size:13px;color:var(--mute)">#${t.id} · ${esc(t.store)} · ${esc(t.cat)}</div>
+        <div class="steps">${STATUSES.map((_,i)=>`<i class="${i<=t.st?"on":""}"></i>`).join("")}</div>
+        ${nextBtn}
+        <div class="log">${t.log.map(l=>`<div>${esc(l)}</div>`).join("")}</div>`;
+    }
+  }
+  root.addEventListener("click",e=>{
+    const b=e.target.closest("button"); if(!b)return;
+    if(b.dataset.new!==undefined){view="new";render()}
+    else if(b.dataset.back!==undefined){view="list";render()}
+    else if(b.dataset.id){cur=b.dataset.id;view="ticket";render()}
+    else if(b.dataset.submit!==undefined){
+      const title=$("#nf-title",root).value.trim()||"New issue";
+      const id=String(next++);
+      tickets.unshift({id,store:"Store 112 · Elm St",cat:$("#nf-cat",root).value,title,st:0,tech:null,log:["Reported by store manager, with photo"]});
+      cur=id;view="ticket";render();say("Ticket #"+id+" sent. Your district manager was notified.");
+    }else if(b.dataset.adv!==undefined){
+      const t=tickets.find(x=>x.id===cur);
+      if(t.st===0){t.tech=$("#tech",root).value;t.log.push("Assigned to "+t.tech);say(t.tech.split(" (")[0]+" was emailed the job.")}
+      else if(t.st===1){t.log.push(t.tech.split(" (")[0]+": on site");say("Status updated for everyone following #"+t.id+".")}
+      else if(t.st===2){t.log.push("Marked done with photo");say("Done. Repair time logged for reporting.")}
+      t.st++;render();
+    }
+  });
+  render();
+}
+mountFixmi($("#fx"));
+
+/* ================= App stage ================= */
+const APPS={
+  fixmi:{name:"FixMi",url:"fixmi",what:"Maintenance requests across 80 locations used to arrive by text, call and email, and nobody could say which repairs were still open.",
+    list:["Managers report a repair in under a minute, with photos","Jobs go to in-house techs or outside vendors","Parts inventory tracked by store and by van","Everyone following a ticket is emailed when it moves","Reports on how long each kind of repair takes, by store"],
+    try:"Try it: open a ticket, assign it, then take it to done.",mount:el=>{el.innerHTML=`<div class="rel" style="height:470px;display:flex;flex-direction:column" id="fx2"></div>`;mountFixmi($("#fx2"),{who:"District manager view"})}},
+  paymi:{name:"PayMi",url:"paymi",what:"Vendor invoices sat in inboxes waiting for a signature, and accounting couldn't tell who was holding them up.",
+    list:["Each store has its own approval path","Bigger invoices automatically add a senior approver","Rejections carry a reason, so they get fixed and resent","Approvers see their own queue and history","Accounting sees every invoice's status and exports to Excel"],
+    try:"Try it: drag the amount past $2,500, then approve or reject.",mount:mountPaymi},
+  findmi:{name:"FindMi",url:"findmi",what:"Store contacts, hours and who-reports-to-whom lived in several spreadsheets that were always out of date.",
+    list:["One directory of every store, manager and district manager","Search and filter by store type","Moving a store to a new district updates every app at once","Feeds store and contact data to the other apps","Bulk import, cleanup tools and Excel export"],
+    try:"Try it: search, filter, then move a store to another district.",mount:mountFindmi},
+  hub:{name:"Team Hub",url:"hub",what:"With 40 apps, people need one place to start, and each role needs a different set of tools.",
+    list:["Shows each person the apps for their role","Admins add and target links without code","Installs as an app on phones and computers","Replaces bookmark lists that went stale"],
+    try:"Try it: switch roles to see what each person gets.",mount:mountHub}
+};
+function show(key){
+  const a=APPS[key];
+  document.querySelectorAll(".rail button").forEach(b=>b.setAttribute("aria-selected",b.dataset.app===key));
+  $("#stage").innerHTML=`<div><h3>${a.name}</h3><p class="what">${a.what}</p><ul>${a.list.map(x=>`<li>${x}</li>`).join("")}</ul><p class="try">${a.try}</p></div>
+    <div class="window"><div class="chrome"><i></i><i></i><i></i><b>${a.name} · sample data</b></div><div class="body" id="demo"></div></div>`;
+  a.mount($("#demo"));
+}
+document.querySelector(".rail").addEventListener("click",e=>{const b=e.target.closest("button[data-app]");if(b)show(b.dataset.app)});
+document.querySelector(".rail").addEventListener("keydown",e=>{
+  const tabs=[...document.querySelectorAll(".rail button")];const i=tabs.indexOf(document.activeElement);
+  if(i<0)return;let n=null;
+  if(e.key==="ArrowDown"||e.key==="ArrowRight")n=(i+1)%tabs.length;
+  if(e.key==="ArrowUp"||e.key==="ArrowLeft")n=(i-1+tabs.length)%tabs.length;
+  if(n!==null){e.preventDefault();tabs[n].focus();show(tabs[n].dataset.app)}
+});
+
+/* ================= PayMi ================= */
+function mountPaymi(el){
+  const THRESH=2500; let amt=1840, decided=null, step=0;
+  function chain(){const c=[{who:"Store general manager",why:"Every invoice"},{who:"District manager",why:"Every invoice"}];
+    if(amt>THRESH)c.push({who:"Vice president",why:"Over $2,500",added:true});c.push({who:"Accounting",why:"Schedules payment"});return c}
+  function render(){
+    const c=chain();
+    el.innerHTML=`<dl class="inv"><dt>Vendor</dt><dd>Lone Star Plumbing</dd><dt>Store</dt><dd>Store 112 · Elm St</dd><dt>For</dt><dd>Grease trap service</dd></dl>
+      <div style="font-size:13px;color:var(--mute)">Invoice total</div>
+      <div class="amount">$${amt.toLocaleString()}</div>
+      <input type="range" min="200" max="6000" step="20" value="${amt}" aria-label="Invoice total" ${decided?"disabled":""}>
+      <ol class="chain">${c.map((x,i)=>{
+        let st=i<step?'<span class="tag t-done">Approved</span>':i===step&&!decided?'<span class="tag t-open">Waiting</span>':'<span class="tag t-wait">Next</span>';
+        if(decided==="rej"&&i===step)st='<span class="tag t-rej">Rejected</span>';
+        if(decided==="paid")st='<span class="tag t-done">Approved</span>';
+        return`<li class="${x.added?"added":""}"><div>${x.who}<small>${x.why}</small></div>${st}</li>`}).join("")}</ol>
+      ${decided==="paid"?`<p style="color:var(--go);font-weight:600;font-size:15px">Approved by everyone. Accounting has it for the next payment run.</p><button class="btn ghost" data-reset>Start over</button>`
+        :decided==="rej"?`<p style="color:var(--stop);font-weight:600;font-size:15px">Rejected: "Missing work order number." It goes back to the store to fix and resend.</p><button class="btn ghost" data-reset>Start over</button>`
+        :`<div class="actions"><button class="btn" data-ok>Approve as ${c[step].who.toLowerCase()}</button><button class="btn ghost" data-no>Reject</button></div>`}`;
+    const r=$("input",el); if(r)r.oninput=e=>{amt=+e.target.value;step=0;render();$("input",el).focus()};
+  }
+  el.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.ok!==undefined){step++;if(step>=chain().length)decided="paid";render()}
+    if(b.dataset.no!==undefined){decided="rej";render()}
+    if(b.dataset.reset!==undefined){decided=null;step=0;render()}};
+  render();
+}
+
+/* ================= FindMi ================= */
+function mountFindmi(el){
+  const DMS=["Priya Shah","Luis Ortega","Kim Nguyen"];
+  const kinds={r:"Restaurant",c:"Convenience",w:"Car wash"};
+  const S=[["012","Elm St","r",0],["027","Main & 5th","c",0],["045","Mart on Hwy 80","c",1],["061","Lakeside","r",1],["078","Express Wash","w",2],["090","Oak Hollow","r",2],["104","Ridge Rd","c",0],["112","Elm St","r",0],["133","Cedar Park","w",1],["150","Gateway","c",2],["168","Southgate","r",1],["207","Bayside Wash","w",2]]
+    .map(([n,name,k,dm])=>({n,name,k,dm,gm:["A. Rivera","J. Patel","M. Brooks","T. Lee","S. Okafor","R. Gomez"][+n%6],hours:k==="c"?"Open 24 hours":k==="w"?"7 am – 8 pm":"6 am – 11 pm"}));
+  let q="",f="all",sel=S[0].n;
+  function render(){
+    const rows=S.filter(s=>(f==="all"||s.k===f)&&(s.name+" "+s.n+" "+s.gm).toLowerCase().includes(q.toLowerCase()));
+    const s=S.find(x=>x.n===sel)||rows[0];
+    el.innerHTML=`<input class="search" placeholder="Search stores or managers" value="${esc(q)}" aria-label="Search stores">
+      <div class="filters">${[["all","All"],["r","Restaurants"],["c","Convenience"],["w","Car washes"]].map(([k,l])=>`<button class="chip" aria-pressed="${f===k}" data-f="${k}">${l}</button>`).join("")}</div>
+      <div class="dir"><div class="list">${rows.map(r=>`<button data-s="${r.n}" aria-current="${s&&r.n===s.n}">Store ${r.n} · ${esc(r.name)}<span>${kinds[r.k]}</span></button>`).join("")||'<p style="padding:12px;color:var(--mute);font-size:14px">No stores match. Try another name or clear the filter.</p>'}</div>
+      ${s?`<div class="card"><h4>Store ${s.n}</h4><div style="color:var(--mute)">${esc(s.name)} · ${kinds[s.k]}</div>
+        <dl><dt>Manager</dt><dd>${s.gm}</dd><dt>District</dt><dd>${DMS[s.dm]}</dd><dt>Hours</dt><dd>${s.hours}</dd><dt>Phone</dt><dd>(555) 010-${s.n.padStart(4,"0")}</dd></dl>
+        <label class="field">Move to district<select data-move>${DMS.map((d,i)=>`<option value="${i}" ${i===s.dm?"selected":""}>${d} (${S.filter(x=>x.dm===i).length} stores)</option>`).join("")}</select></label>
+        <p id="moved" style="font-size:13px;color:var(--go);margin:0;min-height:1.4em"></p></div>`:""}</div>`;
+    const inp=$(".search",el);inp.oninput=e=>{q=e.target.value;render();const n=$(".search",el);n.focus();n.setSelectionRange(q.length,q.length)};
+    const mv=$("[data-move]",el);if(mv)mv.onchange=e=>{s.dm=+e.target.value;sel=s.n;render();$("#moved",el).textContent="Moved to "+DMS[s.dm]+". FixMi, PayMi and Team Hub now use the new district.";};
+  }
+  el.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.f){f=b.dataset.f;render()}if(b.dataset.s){sel=b.dataset.s;render()}};
+  render();
+}
+
+/* ================= Team Hub ================= */
+function mountHub(el){
+  const T={fix:["FixMi","Report and track repairs"],pay:["PayMi","Approve invoices"],find:["FindMi","Stores and contacts"],train:["TrainMi","Certifications"],sched:["Interview scheduler","Book candidates"],hr:["HR portal","Forms and policies"],help:["HelpMi","Who to call"],route:["Roadtrip","Plan store visits"],check:["Visit checklist","Score a walk-through"],match:["MatchMi","Match ACH payments"],state:["StateMi","Vendor statements"],stock:["Parts stock","Van and store inventory"],editor:["Hub editor","Change what people see"],users:["Access","Roles and sign-ins"],wash:["Filter trackers","Scheduled maintenance"]};
+  const R={"Store manager":["fix","pay","train","sched","hr","help"],"District manager":["fix","pay","find","route","check","train"],"Technician":["fix","stock","wash","help","find"],"Accounting":["pay","match","state","find"],"Admin":["editor","users","fix","pay","find","hr"]};
+  let role="Store manager";
+  function render(){
+    el.innerHTML=`<div style="font-size:14px;color:var(--mute);margin-bottom:6px">Signed in as</div>
+      <div class="roles">${Object.keys(R).map(r=>`<button class="chip" aria-pressed="${r===role}" data-r="${r}">${r}</button>`).join("")}</div>
+      <div class="tiles">${R[role].map(k=>`<div class="tile new"><b>${T[k][0]}</b><span>${T[k][1]}</span></div>`).join("")}</div>
+      <p style="font-size:13px;color:var(--mute);margin-top:14px">${R[role].length} apps for this role. Admins change these from the hub editor, with no code.</p>`;
+  }
+  el.onclick=e=>{const b=e.target.closest("button[data-r]");if(b){role=b.dataset.r;render();$(`[data-r="${role}"]`,el).focus()}};
+  render();
+}
+show("fixmi");
+</script>
+</body>
+</html>
