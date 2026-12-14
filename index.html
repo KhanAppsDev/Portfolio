@@ -172,31 +172,172 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .screen{height:540px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- intro ---------- */
+.intro{padding:56px 0 34px}
+.intro .wrap{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.intro h1{font-size:clamp(48px,7.4vw,96px);font-weight:800;line-height:.95}
+.intro .lede{font-size:clamp(20px,2vw,25px);line-height:1.35;margin:22px 0 0;font-variation-settings:"wdth" 96;max-width:30ch}
+.intro .side{max-width:40ch;color:var(--mute);font-size:16px}
+.intro .side p{margin-bottom:18px}
+
+/* ---------- console ---------- */
+.console-wrap{padding:0 0 84px;border-bottom:1px solid var(--line)}
+.console{--c-bg:#15202A;--c-panel:#1C2934;--c-line:#2B3A47;--c-ink:#E7EDEC;--c-mute:#93A3AE;
+  background:var(--c-bg);color:var(--c-ink);border-radius:18px;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:auto 1fr auto;
+  box-shadow:0 40px 80px -50px rgba(24,34,44,.8)}
+.c-top{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--c-line)}
+.c-title{font-variation-settings:var(--wide);font-weight:700;font-size:16px;margin-right:auto;display:flex;align-items:center;gap:10px}
+.live{width:8px;height:8px;border-radius:50%;background:#4FD1A5;box-shadow:0 0 0 0 rgba(79,209,165,.6);animation:live 1.8s infinite}
+.paused .live{background:var(--c-mute);animation:none}
+@keyframes live{70%{box-shadow:0 0 0 7px rgba(79,209,165,0)}100%{box-shadow:0 0 0 0 rgba(79,209,165,0)}}
+.clock{font-variant-numeric:tabular-nums;font-size:15px;color:var(--c-mute);min-width:118px}
+.seg{display:flex;border:1px solid var(--c-line);border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;color:var(--c-mute);padding:6px 11px;font-size:14px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--c-ink);color:var(--c-bg);font-weight:600}
+.rush{background:var(--signal);color:var(--signal-ink);border:0;border-radius:8px;padding:7px 12px;font-weight:700;font-size:14px;cursor:pointer}
+.rush[disabled]{opacity:.55;cursor:default}
+
+.c-map{position:relative;min-height:0;border-right:1px solid var(--c-line)}
+.c-map canvas{display:block;width:100%;height:100%;cursor:pointer;touch-action:manipulation}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12px;color:var(--c-mute);padding:9px 14px;border-top:1px solid var(--c-line)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:9px;height:9px;background:var(--c-mute)}
+.lg-r{border-radius:50%} .lg-w{transform:rotate(45deg) scale(.85)}
+.lg-t{border-radius:50%;background:var(--signal)!important;box-shadow:0 0 0 3px rgba(232,179,32,.3)}
+.lg-v{border-radius:50%;background:#fff!important;width:7px!important;height:7px!important}
+.lg-f{border-radius:50%;background:#F2F5F4!important;box-shadow:0 0 0 3px rgba(255,255,255,.22)}
+.hint{position:absolute;right:14px;top:12px;font-size:12px;color:var(--c-mute);background:rgba(21,32,42,.8);padding:5px 9px;border-radius:6px;pointer-events:none}
+
+.c-side{position:relative;background:var(--c-panel);min-height:320px}
+.c-in{position:absolute;inset:0;display:flex;flex-direction:column}
+.c-tabs{display:flex;border-bottom:1px solid var(--c-line)}
+.c-tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;color:var(--c-mute);padding:11px 6px;font-size:14px;cursor:pointer;display:flex;justify-content:center;gap:6px;align-items:center}
+.c-tabs button[aria-selected=true]{color:var(--c-ink);border-bottom-color:var(--c-ink);font-weight:600}
+.badge{background:var(--signal);color:var(--signal-ink);border-radius:10px;font-size:11px;font-weight:800;padding:1px 6px;min-width:18px}
+.badge:empty{display:none}
+.c-pane{flex:1;overflow:auto;padding:14px 16px;min-height:0}
+
+.feed{list-style:none;margin:0;padding:0;font-size:14px}
+.feed li{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--c-line)}
+.feed li.fresh{animation:fresh 1.2s ease}
+@keyframes fresh{from{background:rgba(232,179,32,.14)}to{background:transparent}}
+.feed time{color:var(--c-mute);font-variant-numeric:tabular-nums;font-size:13px}
+.feed b{font-weight:600}
+.feed .k-open{color:var(--signal)} .feed .k-done{color:#4FD1A5} .feed .k-pay{color:#A9C7FF} .feed .k-rej{color:#F09A84}
+
+.c-empty{color:var(--c-mute);font-size:14px;padding:10px 0}
+.inv-c{border:1px solid var(--c-line);border-radius:10px;padding:12px;margin-bottom:10px;font-size:14px}
+.inv-c.you{border-color:var(--signal);background:rgba(232,179,32,.07)}
+.inv-c .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.inv-c .amt{font-size:22px;font-weight:800;font-variation-settings:var(--wide)}
+.inv-c .meta{color:var(--c-mute);font-size:13px;margin:2px 0 8px}
+.pips{display:flex;gap:4px;margin:6px 0 10px}
+.pips span{flex:1;font-size:11px;color:var(--c-mute);border-top:3px solid var(--c-line);padding-top:4px}
+.pips span.ok{border-color:#4FD1A5;color:var(--c-ink)}
+.pips span.now{border-color:var(--signal);color:var(--c-ink)}
+.c-btn{background:var(--c-ink);color:var(--c-bg);border:0;border-radius:7px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer}
+.c-btn.ghost{background:none;color:var(--c-ink);border:1px solid var(--c-line)}
+.c-row{display:flex;gap:6px;flex-wrap:wrap}
+
+.store h3{font-size:24px;font-weight:780;margin-bottom:2px}
+.store .sub{color:var(--c-mute);font-size:14px;margin-bottom:12px}
+.store dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:0 0 14px}
+.store dt{color:var(--c-mute)} .store dd{margin:0}
+.c-field{display:block;font-size:13px;color:var(--c-mute);margin-bottom:10px}
+.c-field select{display:block;width:100%;margin-top:4px;background:var(--c-bg);color:var(--c-ink);border:1px solid var(--c-line);border-radius:7px;padding:8px}
+.c-note{font-size:13px;color:#4FD1A5;min-height:1.3em;margin:6px 0 10px}
+.mini{list-style:none;padding:0;margin:0 0 14px;font-size:14px}
+.mini li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--c-line)}
+.st{font-size:11px;font-weight:800;border-radius:4px;padding:2px 6px;white-space:nowrap}
+.st-open{background:var(--signal);color:var(--signal-ink)} .st-assigned,.st-enroute{background:#2F4B6A;color:#CFE2FF}
+.st-working{background:#4A3863;color:#E7D8FF} .st-done{background:#1E5249;color:#BFF0E2}
+
+.c-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--c-line)}
+.c-stats div{padding:12px 16px;border-right:1px solid var(--c-line)}
+.c-stats div:last-child{border-right:0}
+.c-stats b{display:block;font-size:24px;font-weight:800;font-variation-settings:var(--wide);font-variant-numeric:tabular-nums}
+.c-stats span{font-size:12px;color:var(--c-mute)}
+.c-cap{color:var(--mute);font-size:14px;margin-top:14px}
+
+@media (max-width:960px){
+  .intro .wrap{grid-template-columns:1fr}
+  .console{grid-template-columns:1fr;grid-template-rows:auto auto auto auto}
+  .c-map{border-right:0;border-bottom:1px solid var(--c-line)}
+  .c-side{height:420px}
+  .c-stats{grid-template-columns:repeat(3,1fr)}
+  .c-stats div:nth-child(3){border-right:0}
+  .c-stats div:nth-child(n+4){border-top:1px solid var(--c-line)}
+}
+@media (max-width:620px){
+  .console{border-radius:12px;margin:0 -8px}
+  .c-top{gap:10px;padding:10px 12px}
+  .clock{min-width:0;order:3;width:100%}
+  .hint{display:none}
+  .c-stats{grid-template-columns:1fr 1fr}
+  .c-stats div{border-right:1px solid var(--c-line)!important;border-top:1px solid var(--c-line)}
+  .c-stats div:nth-child(2n){border-right:0!important}
+  .c-stats div:nth-child(-n+2){border-top:0}
+  .c-stats div:last-child{grid-column:1/-1}
+  .c-stats b{font-size:20px}
+  .c-stats div{padding:10px 12px}
+}
 </style>
 </head>
 <body>
 
-<header class="hero">
+<header class="intro">
   <div class="wrap">
     <div>
       <div class="who">IT lead at Dossani Paradise · Dallas, Texas</div>
-      <h1>Usman<br>Khan</h1>
+      <h1>Usman Khan</h1>
       <p class="lede">I build the software that keeps 80 stores running.</p>
-      <p class="facts">Restaurants, convenience stores and car washes don't need enterprise software. They need tools that fit how their people actually work. Since February 2026 I've designed and shipped more than 40 internal apps for our managers, technicians, accounting and HR teams, with over 700 releases driven by their feedback.</p>
-      <div class="links">
-        <a class="btn" href="#apps">Try the apps</a>
-        <a class="btn ghost" href="mailto:Khan9cyber@gmail.com">Email me</a>
-        <a class="btn ghost" href="https://github.com/KhanAppsDev">GitHub</a>
-      </div>
     </div>
-    <div>
-      <div class="phone" aria-label="Interactive FixMi demo">
-        <div class="screen rel" id="fx"></div>
+    <div class="side">
+      <p>Restaurants, convenience stores and car washes don't need enterprise software. They need tools that fit how their people work. Since February 2026 I've designed and shipped more than 40 internal apps, with over 700 releases.</p>
+      <div class="links" style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" href="#ops">Run the simulation</a>
+        <a class="btn ghost" href="mailto:usman@dossaniparadise.com">Email me</a>
       </div>
-      <p class="caption">FixMi, live. Report a repair, then follow it to done.</p>
     </div>
   </div>
 </header>
+
+<div class="console-wrap" id="ops">
+  <div class="wrap">
+    <div class="console" id="console">
+      <div class="c-top">
+        <div class="c-title"><span class="live" aria-hidden="true"></span>Operations, simulated</div>
+        <div class="clock" id="clock" aria-live="off">Tue 8:00 am</div>
+        <div class="seg" role="group" aria-label="Simulation speed">
+          <button data-speed="0" aria-pressed="false">Pause</button>
+          <button data-speed="1" aria-pressed="true">1×</button>
+          <button data-speed="4" aria-pressed="false">4×</button>
+        </div>
+        <button class="rush" id="rush">Start lunch rush</button>
+      </div>
+      <div class="c-map" id="mapbox">
+        <canvas id="map" aria-label="Map of 80 simulated stores. Use the Store tab to pick a store with the keyboard." role="img"></canvas>
+        <div class="hint">Click any store</div>
+        <div class="legend" aria-hidden="true">
+          <span><i class="lg-r"></i>Restaurant</span><span><i></i>Convenience</span><span><i class="lg-w"></i>Car wash</span>
+          <span><i class="lg-t"></i>Waiting for a technician</span><span><i class="lg-f"></i>Being fixed</span><span><i class="lg-v"></i>Technician</span>
+        </div>
+      </div>
+      <div class="c-side"><div class="c-in">
+        <div class="c-tabs" role="tablist" aria-label="Console views">
+          <button role="tab" aria-selected="true" data-tab="feed">Live feed</button>
+          <button role="tab" aria-selected="false" data-tab="pay">Approvals <span class="badge" id="payBadge"></span></button>
+          <button role="tab" aria-selected="false" data-tab="store">Store</button>
+        </div>
+        <div class="c-pane" id="pane" role="tabpanel"></div>
+      </div></div>
+      <div class="c-stats" id="stats"></div>
+    </div>
+    <p class="c-cap">A working model of the system I built: FixMi dispatches repairs, PayMi routes the invoices, and FindMi knows which district each store belongs to. Every store, person and dollar here is invented. Large invoices wait for you, the VP.</p>
+  </div>
+</div>
 
 <section id="apps">
   <div class="wrap">
@@ -275,11 +416,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span>Usman Khan · Dallas, Texas</span>
-    <span><a href="mailto:Khan9cyber@gmail.com">Khan9cyber@gmail.com</a> · <a href="https://github.com/KhanAppsDev">github.com/KhanAppsDev</a></span>
+    <span><a href="mailto:usman@dossaniparadise.com">usman@dossaniparadise.com</a></span>
   </div>
 </footer>
 
 <script>
+
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
@@ -342,7 +484,6 @@ function mountFixmi(root,opts={}){
   });
   render();
 }
-mountFixmi($("#fx"));
 
 /* ================= App stage ================= */
 const APPS={
@@ -442,6 +583,311 @@ function mountHub(el){
   render();
 }
 show("fixmi");
+
+
+/* ================= Operations simulation =================
+   Everything here is invented: stores, people, vendors and amounts. */
+(function(){
+const cv=$("#map"), box=$("#mapbox"), ctx=cv.getContext("2d"), pane=$("#pane"), con=$("#console");
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let seed=11; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const pick=a=>a[Math.floor(rnd()*a.length)];
+const R=Math.random;
+
+const DIST=[{name:"North",dm:"Priya Shah",c:"#6FB1E0"},{name:"East",dm:"Luis Ortega",c:"#E3A574"},{name:"South",dm:"Kim Nguyen",c:"#AC9EEC"},{name:"West",dm:"Dev Mehta",c:"#6CC4A9"}];
+const KIND={r:"Restaurant",c:"Convenience store",w:"Car wash"};
+const HOURS={r:"6 am – 11 pm",c:"Open 24 hours",w:"7 am – 8 pm"};
+const GMS=["A. Rivera","J. Patel","M. Brooks","T. Lee","S. Okafor","R. Gomez","L. Chen","D. Walker","N. Haddad","K. Ross","E. Dubois","H. Kim"];
+const RX=[.07,.21,.36,.5,.64,.79,.93], RY=[.09,.26,.43,.6,.77,.92];
+const SHOP={x:.5,y:.5};
+
+/* ---- stores ---- */
+const stores=[];
+for(let i=0;stores.length<80&&i<5000;i++){
+  let x,y; if(rnd()<.5){x=pick(RX)+(rnd()-.5)*.02;y=.05+rnd()*.9}else{y=pick(RY)+(rnd()-.5)*.02;x=.04+rnd()*.92}
+  if(Math.hypot(x-SHOP.x,y-SHOP.y)<.06)continue;
+  if(stores.some(s=>Math.hypot(s.x-x,(s.y-y)*.62)<.032))continue;
+  const k=rnd()<.42?"r":rnd()<.72?"c":"w";
+  const dx=x-.5,dy=y-.5, d=Math.abs(dy)*1.15>Math.abs(dx)?(dy<0?0:2):(dx>0?1:3);
+  const n=stores.length;
+  stores.push({i:n,n:String(100+(n*11)%899),x,y,k,d,gm:GMS[n%GMS.length]});
+}
+stores.sort((a,b)=>a.n-b.n);
+const byN=n=>stores.find(s=>s.n===n);
+
+/* ---- technicians ---- */
+const techs=[
+  ...["Marco","Dana","Ray","Tess"].map((n,i)=>({name:n,co:"In-house",skill:"gen",home:SHOP,x:SHOP.x+(i-1.5)*.012,y:SHOP.y})),
+  {name:"Coolside van 1",co:"Coolside Refrigeration",skill:"ref",x:.04,y:.2},{name:"Coolside van 2",co:"Coolside Refrigeration",skill:"ref",x:.96,y:.74},
+  {name:"BrightLine van 1",co:"BrightLine Electric",skill:"elec",x:.5,y:.04},{name:"BrightLine van 2",co:"BrightLine Electric",skill:"elec",x:.04,y:.86},
+  {name:"Lone Star van",co:"Lone Star Plumbing",skill:"plumb",x:.96,y:.16},
+  {name:"WashTech van 1",co:"WashTech Service",skill:"wash",x:.3,y:.96},{name:"WashTech van 2",co:"WashTech Service",skill:"wash",x:.76,y:.96}
+].map(t=>({...t,st:"idle",path:[],trail:[],job:null}));
+const crew=t=>t.co==="In-house"?t.name+" (in-house)":t.co;
+
+const ISSUES={
+ r:[["Fryer 2 won't heat","gen",45],["Walk-in cooler at 46°F","ref",90],["Drive-thru headset dead","gen",30],["Ice machine leaking","plumb",60],["Grease trap backing up","plumb",75],["Hood lights flickering","elec",40]],
+ c:[["Pump 4 card reader down","gen",40],["Canopy lights out","elec",70],["Cooler door won't seal","ref",50],["Slush machine not freezing","ref",60],["Restroom sink leaking","plumb",45],["Register screen frozen","gen",25]],
+ w:[["Bay 2 brush not spinning","wash",80],["Pay station jammed","gen",35],["Water reclaim pump fault","wash",90],["Dryer blower rattling","wash",60]]};
+const COST={ref:[700,4400],elec:[450,3700],plumb:[350,2900],wash:[800,5200]};
+
+/* ---- state ---- */
+let T=1*1440+440, speed=reduce?0:1, rushLeft=0, visible=true, sel=null, hover=null, tab="feed";
+let tid=4200, iid=7100, spend=0, fixedToday=0, dayNow=1;
+const tickets=[], invoices=[], feed=[], fixTimes=[];
+
+const fmtT=t=>{const m=Math.floor(t)%1440,h=Math.floor(m/60),mm=String(m%60).padStart(2,"0");return((h+11)%12+1)+":"+mm+(h<12?" am":" pm")};
+const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+const fmtDur=m=>{m=Math.round(m);const h=Math.floor(m/60);return h?h+"h "+(m%60)+"m":(m%60)+"m"};
+const money=v=>"$"+Math.round(v).toLocaleString();
+
+function log(kind,html){
+  feed.unshift({t:T,kind,html});feed.length=Math.min(feed.length,40);
+  if(tab==="feed")renderFeed(true);
+}
+
+/* ---- tickets ---- */
+function newTicket(s,issue,byYou){
+  issue=issue||pick(ISSUES[s.k]);
+  const tk={id:++tid,s,title:issue[0],skill:issue[1],dur:issue[2]*(.75+R()*.6),st:"open",t0:T,tech:null};
+  tickets.push(tk);
+  log("open",`<b class="k-open">New repair</b> · Store ${s.n}: ${esc(tk.title)}${byYou?" (reported by you)":""}`);
+  if(sel===s&&tab==="store")renderStore();
+  return tk;
+}
+const dist=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
+function dispatch(){
+  for(const tk of tickets){
+    if(tk.st!=="open"||T-tk.t0<6)continue;
+    const free=techs.filter(t=>t.st==="idle"||(t.st==="return"));
+    const ok=free.filter(t=>t.skill===tk.skill);
+    if(!ok.length)continue;
+    const t=ok.sort((a,b)=>dist(a,tk.s)-dist(b,tk.s))[0];
+    t.st="enroute";t.job=tk;t.path=[{x:tk.s.x,y:t.y},{x:tk.s.x,y:tk.s.y}];
+    tk.st="enroute";tk.tech=t;
+    log("",`<b>Dispatched</b> ${esc(crew(t))} to Store ${tk.s.n}`);
+    if(sel===tk.s&&tab==="store")renderStore();
+  }
+}
+function finish(tk){
+  const t=tk.tech; tk.st="done"; tk.t1=T; fixedToday++;
+  const took=T-tk.t0; fixTimes.push(took); if(fixTimes.length>25)fixTimes.shift();
+  log("done",`<b class="k-done">Fixed</b> · Store ${tk.s.n}: ${esc(tk.title)}, ${fmtDur(took)} after it was reported`);
+  if(t.co==="In-house"){t.st="return";t.path=[{x:t.x,y:SHOP.y},{...SHOP}]}else{t.st="idle";t.path=[]}
+  t.job=null;
+  if(tk.skill!=="gen")newInvoice(tk);
+  if(sel===tk.s&&tab==="store")renderStore();
+}
+
+/* ---- invoices ---- */
+function chainFor(s,amt){
+  const c=[{role:"GM",who:s.gm},{role:"DM",who:DIST[s.d].dm,dm:true}];
+  if(amt>2500)c.push({role:"VP",who:"You",you:true});
+  c.push({role:"AP",who:"Accounting"});
+  return c.map(x=>({...x,ok:false}));
+}
+function newInvoice(tk,amt,pre){
+  amt=amt||Math.round((COST[tk.skill][0]+R()*(COST[tk.skill][1]-COST[tk.skill][0]))/5)*5;
+  const inv={id:++iid,s:tk.s,co:tk.tech?tk.tech.co:"Coolside Refrigeration",what:tk.title,amt,steps:chainFor(tk.s,amt),cur:0,st:"pending",wait:15+R()*25};
+  for(let i=0;i<(pre||0);i++){inv.steps[i].ok=true;inv.cur++}
+  invoices.unshift(inv);
+  if(!pre)log("pay",`<b class="k-pay">Invoice</b> ${money(amt)} from ${esc(inv.co)} for Store ${tk.s.n} went to PayMi`);
+  payChanged();
+}
+function approve(inv,byYou){
+  const step=inv.steps[inv.cur]; step.ok=true; inv.cur++; inv.wait=15+R()*25;
+  if(inv.cur>=inv.steps.length){inv.st="paid";spend+=inv.amt;log("done",`<b class="k-done">Paid</b> ${money(inv.amt)} to ${esc(inv.co)}`)}
+  else if(!byYou&&step.role!=="AP")log("pay",`<b class="k-pay">Approved</b> by ${esc(step.who)} (${step.role}), ${money(inv.amt)}, Store ${inv.s.n}`);
+  if(byYou)log("pay",`<b class="k-pay">You approved</b> ${money(inv.amt)} for Store ${inv.s.n}. It moves to Accounting.`);
+  payChanged();
+}
+function payChanged(){
+  const n=invoices.filter(v=>v.st==="pending"&&v.steps[v.cur].you).length;
+  $("#payBadge").textContent=n||"";
+  if(tab==="pay")renderPay();
+}
+
+/* ---- simulation step (dt in sim minutes) ---- */
+function step(dt){
+  T+=dt;
+  const day=Math.floor(T/1440); if(day!==dayNow){dayNow=day;fixedToday=0}
+  const rate=(rushLeft>0?1/9:1/38);
+  if(rushLeft>0){rushLeft-=dt;if(rushLeft<=0){rushLeft=0;$("#rush").disabled=false;$("#rush").textContent="Start lunch rush";log("","<b>Rush over</b> · New repairs back to a normal pace")}}
+  if(R()<rate*dt)newTicket(stores[Math.floor(R()*stores.length)]);
+  dispatch();
+  const sp=.016*dt;
+  for(const t of techs){
+    if(t.path.length){
+      let left=sp;
+      while(left>0&&t.path.length){const p=t.path[0],dx=p.x-t.x,dy=p.y-t.y,d=Math.hypot(dx,dy);
+        if(d<=left){t.x=p.x;t.y=p.y;left-=d;t.path.shift()}else{t.x+=dx/d*left;t.y+=dy/d*left;left=0}}
+      t.trail.push({x:t.x,y:t.y});if(t.trail.length>14)t.trail.shift();
+      if(!t.path.length){
+        if(t.st==="enroute"){t.st="working";t.job.st="working";t.job.left=t.job.dur;log("",`<b>On site</b> · ${esc(crew(t))} at Store ${t.job.s.n}`);if(sel===t.job.s&&tab==="store")renderStore()}
+        else if(t.st==="return")t.st="idle";
+      }
+    }else if(t.trail.length)t.trail.shift();
+    if(t.st==="working"){t.job.left-=dt;if(t.job.left<=0)finish(t.job)}
+  }
+  for(const v of invoices){
+    if(v.st!=="pending")continue;
+    const s=v.steps[v.cur]; if(s.you)continue;
+    v.wait-=dt; if(v.wait<=0)approve(v);
+  }
+}
+
+/* ---- seed a believable morning ---- */
+(function warm(){
+  const sv=speed; speed=1;
+  for(let i=0;i<5;i++){const s=stores[Math.floor(R()*80)];const tk=newTicket(s);tk.t0-=R()*40}
+  for(let i=0;i<40;i++)step(1);
+  const a=stores[12],b=stores[47];
+  newInvoice({s:a,title:"Walk-in cooler compressor replaced",skill:"ref",tech:techs[4]},3480,2);
+  newInvoice({s:b,title:"Canopy light ballasts",skill:"elec",tech:techs[6]},860,1);
+  feed.length=0; fixedToday=0;
+  log("","<b>Good morning</b> · 80 stores open. Click a store, or check Approvals: one invoice is waiting on you.");
+  speed=sv;
+})();
+
+/* ================= drawing ================= */
+let W=0,H=0,dpr=1;
+function size(){
+  dpr=Math.min(devicePixelRatio||1,2); W=box.clientWidth;
+  H=W<620?Math.round(W*1.02):Math.max(430,Math.round(W*.64));
+  cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+"px";ctx.setTransform(dpr,0,0,dpr,0,0);draw(performance.now());
+}
+const P=p=>[12+p.x*(W-24),12+p.y*(H-24)];
+function shape(k,x,y,r){
+  ctx.beginPath();
+  if(k==="r")ctx.arc(x,y,r,0,7);
+  else if(k==="c")ctx.rect(x-r*.9,y-r*.9,r*1.8,r*1.8);
+  else{ctx.moveTo(x,y-r*1.25);ctx.lineTo(x+r*1.25,y);ctx.lineTo(x,y+r*1.25);ctx.lineTo(x-r*1.25,y);ctx.closePath()}
+}
+function draw(now){
+  const sm=W<620; ctx.fillStyle="#15202A";ctx.fillRect(0,0,W,H);
+  // river
+  ctx.strokeStyle="#1A3140";ctx.lineWidth=sm?10:16;ctx.lineCap="round";ctx.beginPath();
+  ctx.moveTo(0,H*.68);ctx.bezierCurveTo(W*.28,H*.52,W*.45,H*.86,W*.7,H*.66);ctx.bezierCurveTo(W*.82,H*.56,W*.9,H*.6,W,H*.5);ctx.stroke();
+  // roads
+  ctx.strokeStyle="#24333F";ctx.lineWidth=1.5;
+  for(const x of RX){const [px]=P({x,y:0});ctx.beginPath();ctx.moveTo(px,0);ctx.lineTo(px,H);ctx.stroke()}
+  for(const y of RY){const [,py]=P({x:0,y});ctx.beginPath();ctx.moveTo(0,py);ctx.lineTo(W,py);ctx.stroke()}
+  // district labels
+  ctx.font=`600 ${sm?11:12}px Archivo,system-ui,sans-serif`;ctx.textAlign="center";
+  [[.5,.035,0],[.975,.5,1],[.5,.985,2],[.025,.5,3]].forEach(([x,y,d])=>{ctx.fillStyle=DIST[d].c+"AA";
+    ctx.save();const [px,py]=[x*W,y*H];ctx.translate(px,py);if(d===1)ctx.rotate(Math.PI/2);if(d===3)ctx.rotate(-Math.PI/2);ctx.fillText(DIST[d].name+" · "+DIST[d].dm,0,4);ctx.restore()});
+  // shop
+  {const [x,y]=P(SHOP);ctx.strokeStyle="#93A3AE";ctx.lineWidth=1.5;ctx.strokeRect(x-7,y-7,14,14);ctx.fillStyle="#93A3AE";ctx.textAlign="center";ctx.fillText("Shop",x,y+22)}
+  const active=new Map(); for(const tk of tickets)if(tk.st!=="done")active.set(tk.s,tk);
+  const pulse=reduce?.5:(Math.sin(now/260)+1)/2, r=sm?4:5;
+  // halos
+  for(const [s,tk] of active){const [x,y]=P(s);
+    if(tk.st==="working"){ctx.fillStyle="rgba(255,255,255,.2)";ctx.beginPath();ctx.arc(x,y,r+7,0,7);ctx.fill();continue}
+    ctx.fillStyle="rgba(232,179,32,"+(.16+.18*pulse)+")";ctx.beginPath();ctx.arc(x,y,r+6+pulse*5,0,7);ctx.fill();}
+  // stores
+  for(const s of stores){const [x,y]=P(s);
+    shape(s.k,x,y,r);ctx.fillStyle=active.has(s)?(active.get(s).st==="working"?"#F2F5F4":"#E8B320"):DIST[s.d].c;ctx.fill();
+    if(s===sel||s===hover){ctx.strokeStyle="#fff";ctx.lineWidth=2;shape(s.k,x,y,r+4);ctx.stroke()}}
+  // techs
+  for(const t of techs){
+    if(t.trail.length>1){ctx.strokeStyle="rgba(255,255,255,.28)";ctx.lineWidth=2;ctx.beginPath();t.trail.forEach((p,i)=>{const [x,y]=P(p);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}
+    if(t.st==="working")continue;
+    const [x,y]=P(t);ctx.beginPath();ctx.arc(x,y,sm?3:3.6,0,7);
+    if(t.co==="In-house"){ctx.fillStyle="#fff";ctx.fill()}else{ctx.fillStyle="#15202A";ctx.fill();ctx.strokeStyle="#fff";ctx.lineWidth=1.6;ctx.stroke()}
+  }
+  // hover label
+  const lab=hover||sel; if(lab){const [x,y]=P(lab);const txt="Store "+lab.n+" · "+KIND[lab.k];
+    ctx.font="600 12px Archivo,system-ui,sans-serif";const w=ctx.measureText(txt).width+14;
+    let lx=Math.min(Math.max(x-w/2,4),W-w-4), ly=y-34<4?y+14:y-34;
+    ctx.fillStyle="#E7EDEC";ctx.beginPath();ctx.roundRect?ctx.roundRect(lx,ly,w,22,5):ctx.rect(lx,ly,w,22);ctx.fill();
+    ctx.fillStyle="#15202A";ctx.textAlign="left";ctx.fillText(txt,lx+7,ly+15)}
+}
+function hit(e){const b=cv.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;let best=null,bd=18;
+  for(const s of stores){const [x,y]=P(s),d=Math.hypot(x-mx,y-my);if(d<bd){bd=d;best=s}}return best}
+cv.addEventListener("mousemove",e=>{hover=hit(e)});
+cv.addEventListener("mouseleave",()=>{hover=null});
+cv.addEventListener("click",e=>{const s=hit(e);if(s){sel=s;setTab("store")}});
+
+/* ================= panels ================= */
+function setTab(t){tab=t;document.querySelectorAll(".c-tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===t));
+  t==="feed"?renderFeed():t==="pay"?renderPay():renderStore()}
+$(".c-tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]");if(b)setTab(b.dataset.tab)});
+const DAY=t=>DAYS[Math.floor(t/1440)%7];
+function renderFeed(fresh){
+  pane.innerHTML=`<ul class="feed">${feed.map((f,i)=>`<li class="${fresh&&i===0?"fresh":""}"><time>${fmtT(f.t)}</time><span>${f.html}</span></li>`).join("")}</ul>`;
+}
+function renderPay(){
+  const open=invoices.filter(v=>v.st==="pending"), done=invoices.filter(v=>v.st!=="pending").slice(0,4);
+  const card=v=>{const s=v.steps[v.cur], you=v.st==="pending"&&s.you;
+    return`<div class="inv-c ${you?"you":""}"><div class="top"><span class="amt">${money(v.amt)}</span>${v.st==="paid"?'<span class="st st-done">Paid</span>':v.st==="rejected"?'<span class="st st-open">Sent back</span>':""}</div>
+    <div class="meta">${esc(v.co)} · Store ${v.s.n} · ${esc(v.what)}</div>
+    <div class="pips">${v.steps.map((x,i)=>`<span class="${x.ok?"ok":i===v.cur&&v.st==="pending"?"now":""}">${x.role}<br>${esc(x.who)}</span>`).join("")}</div>
+    ${v.st!=="pending"?"":you?`<div class="c-row"><button class="c-btn" data-ok="${v.id}">Approve</button><button class="c-btn ghost" data-rej="${v.id}">Send back</button></div>`
+      :`<div class="c-row"><button class="c-btn ghost" data-nudge="${v.id}">Remind ${esc(s.who)}</button></div>`}</div>`};
+  pane.innerHTML=(open.length?open.map(card).join(""):'<p class="c-empty">Nothing waiting. New invoices arrive as vendors finish repairs.</p>')+(done.length?'<p class="c-empty">Recently finished</p>'+done.map(card).join(""):"");
+}
+pane.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  const inv=id=>invoices.find(v=>v.id===+id);
+  if(b.dataset.ok){approve(inv(b.dataset.ok),true)}
+  if(b.dataset.rej){const v=inv(b.dataset.rej);v.st="rejected";log("rej",`<b class="k-rej">Sent back</b> ${money(v.amt)} to ${esc(v.co)}: work order number missing`);v.back=60;payChanged()}
+  if(b.dataset.nudge){const v=inv(b.dataset.nudge);v.wait=Math.min(v.wait,3);log("pay",`<b class="k-pay">Reminder</b> emailed to ${esc(v.steps[v.cur].who)} about ${money(v.amt)}`);b.disabled=true;b.textContent="Reminder sent"}
+  if(b.dataset.report){const s=byN(b.dataset.report),is=ISSUES[s.k][+$("#issue",pane).value];const tk=newTicket(s,is,true);$("#snote",pane).textContent=`Ticket #${tk.id} created. Dispatch will send the nearest technician who can fix it.`;}
+});
+pane.addEventListener("change",e=>{
+  if(e.target.id==="pickStore"){sel=byN(e.target.value);renderStore()}
+  if(e.target.id==="moveD"&&sel){const from=DIST[sel.d],to=DIST[+e.target.value];sel.d=+e.target.value;
+    let n=0;for(const v of invoices)if(v.st!=="pending"?false:v.s===sel){const st=v.steps.find(x=>x.dm&&!x.ok);if(st){st.who=to.dm;n++}}
+    log("",`<b>FindMi</b> · Store ${sel.n} moved from ${from.name} to ${to.name}`);
+    renderStore();$("#snote",pane).textContent=`Moved to ${to.name}. FixMi, PayMi and Team Hub picked up the change${n?`, and ${n} pending invoice${n>1?"s":""} now go${n>1?"":"es"} to ${to.dm}`:""}.`;payChanged()}
+});
+function renderStore(){
+  const opts=stores.map(s=>`<option value="${s.n}" ${s===sel?"selected":""}>Store ${s.n} · ${KIND[s.k]}</option>`).join("");
+  if(!sel){pane.innerHTML=`<label class="c-field">Pick a store<select id="pickStore"><option value="">Choose…</option>${opts}</select></label><p class="c-empty">Or click any store on the map.</p>`;return}
+  const s=sel, list=tickets.filter(t=>t.s===s).slice(-4).reverse();
+  const lab={open:"Open",enroute:"On the way",working:"Being fixed",done:"Fixed"};
+  pane.innerHTML=`<div class="store"><label class="c-field">Store<select id="pickStore">${opts}</select></label>
+    <h3>Store ${s.n}</h3><div class="sub">${KIND[s.k]} · ${DIST[s.d].name} district</div>
+    <dl><dt>Manager</dt><dd>${s.gm}</dd><dt>District manager</dt><dd>${DIST[s.d].dm}</dd><dt>Hours</dt><dd>${HOURS[s.k]}</dd></dl>
+    ${list.length?`<ul class="mini">${list.map(t=>`<li><span>${esc(t.title)}${t.tech&&t.st!=="done"?`<br><small style="color:var(--c-mute)">${esc(crew(t.tech))}</small>`:""}</span><span class="st st-${t.st==="enroute"?"enroute":t.st}">${lab[t.st]}</span></li>`).join("")}</ul>`:`<p class="c-empty">No repairs at this store yet.</p>`}
+    <label class="c-field">Report a problem<select id="issue">${ISSUES[s.k].map((x,i)=>`<option value="${i}">${x[0]}</option>`).join("")}</select></label>
+    <button class="c-btn" data-report="${s.n}">Report it</button>
+    <p class="c-note" id="snote" aria-live="polite"></p>
+    <label class="c-field">District (FindMi)<select id="moveD">${DIST.map((d,i)=>`<option value="${i}" ${i===s.d?"selected":""}>${d.name} · ${d.dm}</option>`).join("")}</select></label></div>`;
+}
+
+/* ---- stats ---- */
+const statsEl=$("#stats");let lastStats="";
+function renderStats(){
+  const open=tickets.filter(t=>t.st!=="done").length, busy=techs.filter(t=>t.st==="enroute"||t.st==="working").length;
+  const ft=[...fixTimes].sort((a,b)=>a-b), med=ft.length?fmtDur(ft[Math.floor(ft.length/2)]):"—";
+  const pend=invoices.filter(v=>v.st==="pending"), pAmt=pend.reduce((a,v)=>a+v.amt,0);
+  const html=`<div><b>${open}</b><span>Open repairs</span></div><div><b>${busy}/${techs.length}</b><span>Technicians on jobs</span></div><div><b>${fixedToday}</b><span>Fixed today</span></div><div><b>${med}</b><span>Typical time to fix</span></div><div><b>${money(pAmt)}</b><span>${pend.length} invoice${pend.length===1?"":"s"} awaiting approval</span></div>`;
+  if(html!==lastStats){statsEl.innerHTML=html;lastStats=html}
+}
+
+/* ---- controls ---- */
+$(".seg").addEventListener("click",e=>{const b=e.target.closest("button[data-speed]");if(!b)return;speed=+b.dataset.speed;
+  document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));con.classList.toggle("paused",!speed)});
+$("#rush").addEventListener("click",()=>{rushLeft=120;$("#rush").disabled=true;$("#rush").textContent="Rush in progress";
+  if(!speed)$('.seg [data-speed="1"]').click();log("open","<b class=\"k-open\">Lunch rush</b> · Repairs are coming in four times faster for the next two hours")});
+if(reduce){con.classList.add("paused");document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.speed==="0"))}
+
+/* ---- loop ---- */
+new IntersectionObserver(es=>{visible=es[0].isIntersecting},{threshold:.05}).observe(con);
+let last=performance.now();
+function frame(now){
+  const dtReal=Math.min(now-last,100);last=now;
+  if(visible&&!document.hidden){
+    if(speed){let simMin=dtReal/1000*6*speed;while(simMin>0){const d=Math.min(simMin,2);step(d);simMin-=d}
+      for(const v of invoices)if(v.st==="rejected"&&v.back!=null){v.back-=dtReal/1000*6*speed;if(v.back<=0){v.st="pending";v.back=null;log("pay",`<b class="k-pay">Resubmitted</b> by ${esc(v.co)} with the work order attached. It's back with you.`);payChanged()}}}
+    $("#clock").textContent=DAY(T)+" "+fmtT(T);
+    renderStats();draw(now);
+  }
+  requestAnimationFrame(frame);
+}
+addEventListener("resize",size);size();setTab("feed");payChanged();requestAnimationFrame(frame);
+window.__sim={step,stores,tickets,invoices,setTab,get sel(){return sel},set sel(v){sel=v}};
+})();
 </script>
 </body>
 </html>
